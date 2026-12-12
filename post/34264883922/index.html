@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<script>var __pbpa = true;</script><script>var translated_warning_string = 'Warning: Never enter your Tumblr password unless \u201chttps://www.tumblr.com/login\u201d\x0ais the address in your web browser.\x0a\x0aYou should also see a green \u201cTumblr, Inc.\u201d identification in the address bar.\x0a\x0aSpammers and other bad guys use fake forms to steal passwords.\x0a\x0aTumblr will never ask you to log in from a user\u2019s blog.\x0a\x0aAre you absolutely sure you want to continue?';</script><script type="text/javascript" language="javascript" src="http://assets.tumblr.com/assets/scripts/pre_tumblelog.js?_v=6557c49aeab5dfe08f2402b25ff7b1ed"></script>
+<!DOCTYPE html>
+<html class="permalink-page">
+    <head>
+        <title>Angry Birds Star Wars</title>
+        <link rel="shortcut icon" href="http://24.media.tumblr.com/avatar_9f7631ecae02_128.png">
+        <link rel="alternate" type="application/rss+xml" href="http://angrybirds.tumblr.com/rss">
+        <meta name="google-site-verification" content="A1xdJcToFBoZNJ6ixX-3CHQg6nLQn55DLH6mVdvDri4" />
+        <meta name="HandheldFriendly" content="True" />
+        <meta name="MobileOptimized" content="640" />
+        <meta name="viewport" content="width=640, target-densitydpi=160dpi, maximum-scale=1.0,minimum-scale=0.5,initial-scale=0.5" />
+        
+        
+            <meta name="description" content="" />
+        
+         
+        
+        <meta property="og:title" content="May The Birds Be With You!" />
+        <meta property="og:description" content="I'm sharing this because it's awesome! Angry Birds Star Wars is a new Angry Birds game from a galaxy far, far away. http://rov.io/downloadabsw" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="http://angrybirds.tumblr.com/post/34264883922" />
+
+
+<meta property="og:image" content="http://25.media.tumblr.com/tumblr_mc5cwecMsU1rha1xmo1_500.jpg" />
+
+
+        
+        
+        <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/twitter-bootstrap/2.1.1/css/bootstrap-combined.min.css" type="text/css" />
+        <link rel="stylesheet" href="http://web-assets.angrybirds.com/blacktumblr/tumblr.css?v=3.0.0" type="text/css" />
+        <link rel="stylesheet" href="http://web-assets.angrybirds.com/blacktumblr/absw2.css?v=3.0.0" type="text/css" />
+        <link href='http://fonts.googleapis.com/css?family=PT+Sans+Narrow' rel='stylesheet' type='text/css'>
+        <script src="//code.jquery.com/jquery-1.9.1.js"></script>
+  <script src="//code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/gsap/latest/TweenMax.min.js"></script>
+  <script type="text/javascript" src="//platform.twitter.com/widgets.js"></script>
+  <script type="text/javascript">
+    var isMSIE = /*@cc_on!@*/0;
+    if (isMSIE) {
+      document.write('<link rel="stylesheet" type="text/css" href="http://www.verkko-kampanja.fi/rovio/carbonite/css/ie8-font.css" />');
+    } else {
+      document.write('<link rel="stylesheet" type="text/css" href="http://static.tumblr.com/tiabvrk/Vokn09cr9/nonie-font.css" />');
+    }
+  </script>
+<script type="text/javascript">
+    var loader = false;
+    var mob = false;
+    var phasesset = false;
+    
+    $(window).load(function(){
+      TweenMax.to($('._carbonite'), 1.2, {css:{autoAlpha:1},ease:Expo.easeInOut,delay:0.2,onComplete:function(){
+        if($(window).height() > 780){
+          TweenMax.allTo($(".characters .character"), 4, {rotationX: 0, autoAlpha: 1, transformOrigin: "top left", ease: Elastic.easeOut}, .15);
+        }  
+      }});
+      
+      TweenMax.to($('.carbloader'), 2.2, {css:{autoAlpha:0},ease:Expo.easeInOut,onComplete:function(){
+        $('.carbloader').remove();
+        loader = true;
+      
+      }});
+    });
+    $(document).ready(function(e){
+
+			var curday = 'day7';
+
+      /* loader */
+      var lights = $('.light');
+      function repeatloader(){
+        if(!loader){
+          setTimeout(function(){
+            loaderlights();
+            repeatloader();
+          },1000);
+        }
+      }
+      function loaderlights(){
+        TweenMax.to(lights[0], 0.2, {delay: Math.random()*0.8, css:{autoAlpha: 1}});
+        TweenMax.to(lights[2], 0.2, {delay: Math.random()*0.8, css:{autoAlpha: 1}});
+        TweenMax.to(lights[4], 0.2, {delay: Math.random()*0.8, css:{autoAlpha: 1}});
+        TweenMax.to(lights[5], 0.2, {delay: Math.random()*0.8, css:{autoAlpha: 1}});
+        TweenMax.to(lights[3], 0.2, {delay: Math.random()*0.8, css:{autoAlpha: 1}});
+        TweenMax.to(lights[1], 0.2, {delay: Math.random()*0.8, css:{autoAlpha: 1}});
+        TweenMax.to($('.light'), 0.2, {delay: 0.8, css:{autoAlpha: 0}});
+      }
+      
+      /* resize */
+      function resize(){
+        
+        if($(window).width() < 1000){
+          if(!mob) // state has changed switch images
+            phasesset = false;
+          var ratio = $('.currentphase').height()/1210;
+          $('.content').css('paddingTop',ratio*700); //set content padding from top when on MOBILE optimized size
+          mob = true; //set phases to use MOBILE optimized images
+          buildPhases();
+        }else{
+          if(mob) // state has changed switch images
+            phasesset = false;
+          var ratio = $('.currentphase').height()/1147;
+          $('.content').css('paddingTop',ratio*640); //set content padding from top when on DESKTOP optimized size
+          mob = false;
+          buildPhases();
+        }
+      }
+      $(window).load(function(){
+        resize();
+      });
+      $(window).resize(function(){
+        resize();
+      });
+      $(window).scroll(function(){
+        if($(window).scrollTop() >= '282')
+        TweenMax.allTo($(".characters .character"), 4, {rotationX: 0, autoAlpha: 1, transformOrigin: "top left", ease: Elastic.easeOut}, .15);
+      });
+      /* init */
+      countdown();
+      loaderlights();
+      repeatloader();
+      
+      $('.currentphase').load(function(){
+        resize();
+      });
+      TweenMax.set($(".characters"), {perspective: 1000});
+      TweenMax.set($(".characters .character"), {rotationX: -90, autoAlpha: 0});
+      
+      /* build the phases */
+      function buildPhases(){
+        //load needed images for current day. Apparently security is already compromised, so no need to use serverside scripting to hide future revelations.
+        if(!phasesset){
+          phasesset = true;
+          
+					if(mob){
+						$('.currentphase').attr('src','http://static.tumblr.com/i1qnc9r/aAnn0l0um/phase8-m.jpg');
+            $('.charvideo iframe').css('width','550px');
+            $('.charvideo iframe').css('height','300px');
+            $('.charvideo .video').css('marginTop','-170px');
+            $('.charvideo .video').css('marginLeft','-295px');
+					}else{
+						$('.currentphase').attr('src','http://static.tumblr.com/i1qnc9r/ooen0l0wq/phase8.jpg');
+					}
+          
+        }
+      }
+    
+      /* countdown timer for full release */
+      var countTo = 1391774400;			
+			function countdown()
+			{
+				var d = new Date();
+				var now = Math.floor(d.getTime()/1000);
+				
+				var counttime = countTo - now;
+				var seconds = counttime%60;
+				var minutes = Math.floor(counttime/60)%60;
+				var hours = Math.floor(counttime/60/60)%24;
+				var days = Math.floor(counttime/60/60/24);
+				
+				if (counttime > 0)
+					$(".time .timenums").html( (days < 10 ? "0"+days : days) + ":" + (hours < 10 ? "0"+hours : hours) + ":" + (minutes < 10 ? "0"+minutes : minutes) + ':' + (seconds < 10 ? "0"+seconds : seconds) );
+				else
+					$(".time .timenums").html('');
+						
+				TweenMax.delayedCall(1, countdown);
+			}
+      /* inthepack */
+      $('.btn-pack').click(function(){
+        if($('.pack-info').is(':visible')){
+          $('.pack-info').slideUp();
+        }else{
+          $('.pack-info').slideDown().css('display','inline-block');
+					var animto = $('.pack-info').position();
+
+					$('html,body').animate({
+					scrollTop: animto.top-77
+					}, 1000,'easeInOutCubic');
+					return false;
+        }
+      });
+      /* characters */
+      $('.characters .character').click(function(){
+        if( navigator.userAgent.match(/Android/i)){
+          top.location.href = 'http://www.youtube.com/watch?v='+$(this).attr('data-play');
+        }else{
+          $('.charvideo iframe').attr('src','//www.youtube.com/embed/'+$(this).attr('data-play'));
+          $('.charvideo').fadeIn();
+        }
+      });
+      $('.charvideo .close2,.charvideo .videobg').click(function(){
+        $('.charvideo').fadeOut();
+        $('.charvideo iframe').attr('src','');
+      });
+      $(".characters .character").mouseenter(function(){
+         $(".characters .character").css('z-index','1');
+        $(this).css('z-index','8');
+        TweenMax.to($(this), .5, {z: 100,  ease: Cubic.easeInOut});
+      });
+      $(".characters .character").mouseout(function(){
+        TweenMax.to($(this), .5, {z: 0,  ease: Cubic.easeInOut,onComplete:function(){
+          $(this).css('z-index','1');
+        }});
+      });
+    });
+    
+    
+  </script>
+<style>
+
+    body{
+      background: url('http://static.tumblr.com/tiabvrk/ttOn099ic/star-bg.jpg');
+    }
+    .carbloader {
+      
+      position: fixed;
+      z-index: 1000;
+	    width: 100%;
+	    height: 100%;
+      top:0;
+      left:0;
+      background: #000;
+    }
+      .carbloader .animation {
+        position: absolute;
+        width: 104px;
+        height: 67px;
+        top: 50%;
+        left: 50%;
+        margin-left: -52px;
+      }
+      .carbloader .animation .left{
+        width: 52px;
+        float:left;
+      }
+      .carbloader .light {
+        width: 42px;
+        height: 32px;
+        background: url('http://static.tumblr.com/tiabvrk/JeXn099ao/light.png') center no-repeat;
+        display: block;
+        margin-bottom: -10px;
+        margin-left: 5px;
+        margin-right: 5px;
+        float: left;
+        opacity: 0;
+      }
+      
+    ._carbonite{
+      visibility: hidden;
+      margin-top: 60px;
+      position: relative;
+    }
+    ._carbonite .currentphase{
+      display:block;
+      width:100%;
+      position: absolute;
+      top:0;
+      left:0;
+      z-index: 1;
+      min-width: 640px;
+    }
+    ._carbonite .nextphase{
+      display:block;
+      width:100%;
+      position: absolute;
+      top:0;
+      left:0;
+      z-index: 2;
+      visibility: hidden;
+      min-width: 640px;
+    }
+    ._carbonite .content{
+      width:1000px;
+      margin:0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+      padding-top: 500px;
+    }
+    @media all and (max-width: 1000px) {
+      .111carbonite .content{
+        width:640px;
+      }
+    }
+      ._carbonite .content .actions{
+        display: inline-block;
+        background: url('http://static.tumblr.com/i1qnc9r/1MGn0l0q6/share-sneak-bg.png') no-repeat center top;
+        padding-top:50px;
+        height: 155px;
+				width: 460px;
+      }
+        .tweet-btn,.share-btn{
+          cursor:pointer;
+          -webkit-transition: all 300ms cubic-bezier(0.645, 0.045, 0.355, 1);
+          transition: all 300ms cubic-bezier(0.645, 0.045, 0.355, 1); 
+        }
+        .tweet-btn:hover,.share-btn:hover{
+          -webkit-filter: brightness(1.2);
+        }
+      .carbonite .content .actions img{
+        display: inline-block;
+      }
+    ._carbonite .time{
+      font-family: 'DINConBol';
+      font-size:68px;
+      line-height: 88px;
+      color:#fff;
+      position: relative;
+    }
+    ._carbonite .time .grad{
+      position: absolute;
+      width: 100%;
+      height: 60px;
+      width: 268px;
+      top: 16px;
+      left: 100px;
+      background: url('http://static.tumblr.com/tiabvrk/sumn0999s/counter-overlay.png') center;
+    }
+    ._carbonite .characters{
+    
+      text-align: center;
+    }
+    ._carbonite .character{
+      -webkit-backface-visibility: hidden;
+      display: inline-block;
+      visibility: hidden;
+      position: relative;
+      margin:3px;
+      cursor: pointer;
+      z-index: 1;
+      padding-bottom:20px;
+    }
+    ._carbonite .character img{
+      -webkit-transition: all 0.4s ease;                  
+      -moz-transition: all 0.4s ease;                 
+      -o-transition: all 0.4s ease;   
+      -ms-transition: all 0.4s ease;          
+      transition: all 0.4s ease;
+    }
+    ._carbonite .character:hover img{
+      -webkit-filter: brightness(1.5);
+    }
+    ._carbonite .charvideo{
+      position: fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      z-index: 100;
+      display: none;
+    }
+    .charvideo .videobg{
+      background: #000;
+      opacity:0.8;
+      position: absolute;
+      top:0;
+      left:0;
+      width: 100%;
+      height:100%;
+      cursor: pointer;
+    }
+    .charvideo .video{
+      position: absolute;
+      top:50%;
+      left:50%;
+      padding:20px;
+      background: #fff;
+      border-radius: 10px;
+      margin-left:-350px;
+      margin-top:-200px;
+    }
+    .charvideo .video .close2{
+      position: absolute;
+      top:-50px;
+      right:-50px;
+      cursor: pointer;
+    }
+    .btn-pack{
+      cursor:pointer;
+      margin-bottom:20px;
+    }
+    ._carbonite .pack-info{
+      display: none;
+      font-size: 18px;
+      line-height: 24px;
+      background: #000;
+      background: rgba(0,0,0,0.75);
+      border: 3px solid #ffd400;
+      -webkit-border-radius: 15px;
+      -moz-border-radius: 15px;
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
+      width:404px;
+      color:#fff;
+      margin-bottom:30px;
+    }
+      .pack-info strong{
+        font-weight: bold;
+      }
+      .pack-info p{
+        margin-bottom:10px;
+      }
+    @media all and (max-width: 762px) {
+      #footer .contact,#footer .navigate,#footer .follow{
+        float:left !important;
+        width:auto !important;
+      }
+    }
+  </style>
+  
+
+    <!-- TWITTER TAGS --><meta charset="utf-8"><meta name="twitter:card" content="photo" /><meta name="twitter:description" content="" /><meta name="twitter:image" content="http://25.media.tumblr.com/tumblr_mc5cwecMsU1rha1xmo1_500.jpg" /><meta name="twitter:url" content="http://angrybirds.tumblr.com/post/34264883922" /><meta name="twitter:site" content="tumblr" /><meta name="twitter:app:name:iphone" content="Tumblr" /><meta name="twitter:app:name:ipad" content="Tumblr" /><meta name="twitter:app:name:googleplay" content="Tumblr" /><meta name="twitter:app:id:iphone" content="305343404" /><meta name="twitter:app:id:ipad" content="305343404" /><meta name="twitter:app:id:googleplay" content="com.tumblr" /><meta name="twitter:app:url:iphone" content="tumblr://x-callback-url/blog?blogName=angrybirds&amp;postID=34264883922&amp;referrer=twitter-cards" /><meta name="twitter:app:url:ipad" content="tumblr://x-callback-url/blog?blogName=angrybirds&amp;postID=34264883922&amp;referrer=twitter-cards" /><meta name="twitter:app:url:googleplay" content="tumblr://x-callback-url/blog?blogName=angrybirds&amp;postID=34264883922&amp;referrer=twitter-cards" />
+
+<script src="http://assets.tumblr.com/assets/scripts/tumblelog.js?_v=9a8da2e91dad3e6d77652124e16555f8"></script>
+<meta http-equiv="x-dns-prefetch-control" content="off"/>
+<meta name="keywords" content="sketch,princess,sketches,funny,art" />
+</head>
+    <body>
+    
+<div class="wrapper">
+    
+<div id="nav">
+    <div class="container">
+        <a class="cta cta2 do-download2" href="http://rov.io/downloadabsw2" role="button">Download</a>
+        <a class="cta do-download" href="http://rov.io/downloadabsw" role="button">Download</a>
+        <!--<div class="countdown-wrapper">
+            <span class="out">Out November 8th</span>
+            <div id="countdown">
+                <span id="weeks"></span>:<span id="daysLeft"></span>:<span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span>
+            </div>
+        </div> -->
+        <a href="" class="menu">Menu</a>
+        <ul>
+            <li class="home"><a href="/" title="Homepage">Home</a></li>
+            <li class="featured"><a href="/tagged/featured">Featured</a></li>
+                        
+            <li class="fanart"><a href="/tagged/fanart">Fan art</a></li>
+            <!--<li class="characters"><a href="#">Characters</a></li>-->
+            <li class="submit"><a href="/submit">Submit</a></li>
+        </ul>
+    </div>
+    <div id="characters">
+        <ul class="container">
+            <li class="char-label">Characters</li>
+            <li><a href="/tagged/leia">Leia</a></li>
+            <li><a href="/tagged/ob1">OB1</a></li>
+            <li><a href="/tagged/luke">Luke</a></li>
+            <li><a href="/tagged/leia">R2D2</a></li>
+            <li><a href="/tagged/ob1">Darth</a></li>
+            <li><a href="/tagged/luke">SomeChar</a></li>
+            <li><a href="/tagged/leia">Leia</a></li>
+            <li><a href="/tagged/ob1">OB1</a></li>
+            <li><a href="/tagged/luke">Luke</a></li>            
+        </ul>
+    </div>
+</div>    
+    
+
+<div class="header-holder">
+    <div class="centered">
+        <p class="back2grid"><a href="/"><span class="arrow"></span>View all posts</a></p>
+        <div class="prev-post"><a href="http://angrybirds.tumblr.com/post/34245284388">Prev</a></div>
+
+<div class="carbloader">
+    <div class="animation">
+      <div class="left">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>  
+      </div>
+      <div class="left">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+      </div>
+    </div>
+  </div>
+   
+
+<div class="next-post"><a href="http://angrybirds.tumblr.com/post/34311374597">Prev</a></div>
+</div>
+</div>
+
+
+
+
+
+<div class="container" id="mainblock">
+    
+    
+
+<!--
+        
+            <p id="description">May the birds be with you! Angry Birds Star Wars, out now!</p>
+        
+        -->
+
+        <ul id="posts" class="row">
+            
+                
+
+                
+                    <li class="post photo  angry+birds+star+warscharacterillustrationstar+warssubmissionfanartangry+birdsleialandoprincesssketchsketchesfunnyfanart angry_birds_star_wars character illustration star_wars submission fanart angry_birds leia lando princess sketch sketches funny fan art submission span6 offset3"><div class="holder"><div class="inner"><span class="watermark"></span>
+                        <a href="http://angrybirds.tumblr.com/post/34264883922"><img src="http://25.media.tumblr.com/tumblr_mc5cwecMsU1rha1xmo1_1280.jpg" alt=""/></a>
+                        
+                        
+
+                
+
+                
+
+                
+
+                
+
+                
+
+                
+
+                
+                
+                
+                
+                
+                
+                        <ul class="bottom">
+                            <li class="first date"><div class="inb"><a href="">2012/10/25</a></div></li>
+                            <li class="reblog"><div class="inb"><a href="http://www.tumblr.com/reblog/34264883922/i0vTspE0" title="Reblog">Reblog</a></div></li>
+                            <li class="heart last"><div class="inb"><a class="my-like" data-reblog="http://www.tumblr.com/reblog/34264883922/i0vTspE0" data-id="34264883922" href="#" onClick="return false;" title="Like">Heart</a></div></li>                            
+                        </ul>
+                        
+
+<ul class="bottom"><li class="tags"><span class="icon"></span>
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/angry-birds-star-wars">angry birds star wars</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/character">character</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/illustration">illustration</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/star-wars">star wars</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/submission">submission</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/fanart">fanart</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/angry-birds">angry birds</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/leia">leia</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/lando">lando</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/princess">princess</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/sketch">sketch</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/sketches">sketches</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/funny">funny</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/fan">fan</a>
+
+                        
+                                <a href="http://angrybirds.tumblr.com/tagged/art">art</a>
+
+                        
+</ul>
+                        
+<ul class="bottom">
+    <li class="permalink">
+    <span class="lbl">Permalink</span> 
+    <input type="text" name="permalink" value="http://tmblr.co/Zv5j8uVwMABI" />                  
+    </li>
+</ul>
+<ul class="bottom">
+<li class="share-perm">
+<span class="lbl">Share</span>
+                            <ul class="icons">
+                                <li><div class="fb-like" data-href="http://angrybirds.tumblr.com/post/34264883922" data-send="false" data-layout="button_count" data-width="450" data-show-faces="false"></div></li>
+                                <li><a href="https://twitter.com/share" class="twitter-share-button" data-url="http://angrybirds.tumblr.com/post/34264883922" data-dnt="true" data-text="Browsing through @tumblr and I find... #AngryBirdsStarWars2 @angrybirds">Tweet</a>
+<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script></li>
+                                <li><!-- Place this tag where you want the +1 button to render. -->
+<div class="g-plusone" data-size="medium" data-href="http://angrybirds.tumblr.com/post/34264883922"></div>
+
+<!-- Place this tag after the last +1 button tag. -->
+<script type="text/javascript">
+  (function() {
+    var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+    po.src = 'https://apis.google.com/js/plusone.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+  })();
+</script></li>
+
+<li><a href="http://pinterest.com/pin/create/button/?url=http%3A%2F%2Fangrybirds.tumblr.com%2Fpost%2F34264883922&media=http%3A%2F%2F25.media.tumblr.com%2Ftumblr_mc5cwecMsU1rha1xmo1_500.jpg" class="pin-it-button" count-layout="horizontal"><img border="0" src="//assets.pinterest.com/images/PinExt.png" title="Pin It" /></a></li>
+
+                            </ul>
+</li>
+</ul>
+                
+                
+
+<!-- close the block -->
+
+</div></div></li>                
+                
+                
+            
+        </ul>
+        
+
+
+
+
+<div class="row notes-rows" id="notes">
+<div class="span6 offset3">
+<ul class="controls">
+    <li class="lbl">29 notes</li>
+    <!-- <li class="hidectrl">Hide</li> -->
+</ul>
+<ol class="notes"><!-- START NOTES --><li class="note like tumblelog_courtney6112 without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://courtney6112.tumblr.com/" title="Untitled " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_7942b10e945a_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://courtney6112.tumblr.com/" title="Untitled" rel="nofollow">courtney6112</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_vevorecord without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://vevorecord.tumblr.com/" title="Untitled " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_ef6165883cf5_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://vevorecord.tumblr.com/" title="Untitled" rel="nofollow">vevorecord</a> likes this</span><div class="clear"></div></li><li class="note reblog tumblelog_simplesuau without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://simplesuau.tumblr.com/" title="Simplesmente UAU!"><img src="http://assets.tumblr.com/images/default_avatar_16.png" class="avatar " alt="" /></a><span class="action" data-post-url="http://simplesuau.tumblr.com/post/35402640232"><a rel="nofollow" href="http://simplesuau.tumblr.com/" class="tumblelog" title="Simplesmente UAU!">simplesuau</a> reblogged this from <a rel="nofollow" href="http://angrybirds.tumblr.com/" class="source_tumblelog" title="Angry Birds Star Wars">angrybirds</a></span><div class="clear"></div></li><li class="note like tumblelog_hope-is-bad without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://hope-is-bad.tumblr.com/" title="Hope is bad " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_be870e08fe0f_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://hope-is-bad.tumblr.com/" title="Hope is bad" rel="nofollow">hope-is-bad</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_pitcha01 without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://pitcha01.tumblr.com/" title="Untitled " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_1bd95d50ee14_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://pitcha01.tumblr.com/" title="Untitled" rel="nofollow">pitcha01</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_dianatecna13 without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://dianatecna13.tumblr.com/" title="Sin t&iacute;tulo " rel="nofollow"><img src="http://assets.tumblr.com/images/default_avatar_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://dianatecna13.tumblr.com/" title="Sin t&iacute;tulo" rel="nofollow">dianatecna13</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_alonso9 without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://alonso9.tumblr.com/" title="Sin t&iacute;tulo " rel="nofollow"><img src="http://assets.tumblr.com/images/default_avatar_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://alonso9.tumblr.com/" title="Sin t&iacute;tulo" rel="nofollow">alonso9</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_teaparty5 without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://teaparty5.tumblr.com/" title="Untitled " rel="nofollow"><img src="http://assets.tumblr.com/images/default_avatar_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://teaparty5.tumblr.com/" title="Untitled" rel="nofollow">teaparty5</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_thannder without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://thannder.tumblr.com/" title="Untitled " rel="nofollow"><img src="http://assets.tumblr.com/images/default_avatar_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://thannder.tumblr.com/" title="Untitled" rel="nofollow">thannder</a> likes this</span><div class="clear"></div></li><li class="note reblog tumblelog_horseybear without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://horseybear.tumblr.com/" title=""><img src="http://25.media.tumblr.com/avatar_ef57d5809f8a_16.png" class="avatar " alt="" /></a><span class="action" data-post-url="http://horseybear.tumblr.com/post/34750907740"><a rel="nofollow" href="http://horseybear.tumblr.com/" class="tumblelog" title="">horseybear</a> reblogged this from <a rel="nofollow" href="http://angrybirds.tumblr.com/" class="source_tumblelog" title="Angry Birds Star Wars">angrybirds</a></span><div class="clear"></div></li><li class="note reblog tumblelog_derp-derpinino-herpson without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://derp-derpinino-herpson.tumblr.com/" title=""><img src="http://24.media.tumblr.com/avatar_a29de1e90a47_16.png" class="avatar " alt="" /></a><span class="action" data-post-url="http://derp-derpinino-herpson.tumblr.com/post/34705295278"><a rel="nofollow" href="http://derp-derpinino-herpson.tumblr.com/" class="tumblelog" title="">derp-derpinino-herpson</a> reblogged this from <a rel="nofollow" href="http://angrybirds.tumblr.com/" class="source_tumblelog" title="Angry Birds Star Wars">angrybirds</a></span><div class="clear"></div></li><li class="note like tumblelog_jelacio without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://jelacio.tumblr.com/" title="Sin t&iacute;tulo " rel="nofollow"><img src="http://assets.tumblr.com/images/default_avatar_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://jelacio.tumblr.com/" title="Sin t&iacute;tulo" rel="nofollow">jelacio</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_grecuangela without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://grecuangela.tumblr.com/" title="Untitled " rel="nofollow"><img src="http://assets.tumblr.com/images/default_avatar_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://grecuangela.tumblr.com/" title="Untitled" rel="nofollow">grecuangela</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_maurielchage without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://maurielchage.tumblr.com/" title="Sin t&iacute;tulo " rel="nofollow"><img src="http://assets.tumblr.com/images/default_avatar_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://maurielchage.tumblr.com/" title="Sin t&iacute;tulo" rel="nofollow">maurielchage</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_coke-with-mentos without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://coke-with-mentos.tumblr.com/" title="Coke with mentos " rel="nofollow"><img src="http://31.media.tumblr.com/avatar_b3aedacee14f_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://coke-with-mentos.tumblr.com/" title="Coke with mentos" rel="nofollow">coke-with-mentos</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_moseskingdom without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://moseskingdom.tumblr.com/" title="MK " rel="nofollow"><img src="http://31.media.tumblr.com/avatar_15617cfac5af_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://moseskingdom.tumblr.com/" title="MK" rel="nofollow">moseskingdom</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_brbgtg without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://brbgtg.tumblr.com/" title="Untitled " rel="nofollow"><img src="http://assets.tumblr.com/images/default_avatar_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://brbgtg.tumblr.com/" title="Untitled" rel="nofollow">brbgtg</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_harrystar6 without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://harrystar6.tumblr.com/" title="Welcome to my profile! " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_5be4717ab825_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://harrystar6.tumblr.com/" title="Welcome to my profile!" rel="nofollow">harrystar6</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_horseybear without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://horseybear.tumblr.com/" title=" " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_ef57d5809f8a_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://horseybear.tumblr.com/" title="" rel="nofollow">horseybear</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_lavaldi without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://lavaldi.tumblr.com/" title="La Valdi " rel="nofollow"><img src="http://31.media.tumblr.com/avatar_7db207326be9_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://lavaldi.tumblr.com/" title="La Valdi" rel="nofollow">lavaldi</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_biggfill without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://biggfill.tumblr.com/" title="Philip Hickey&#039;s Digital Portfolio " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_729edeb6dd1d_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://biggfill.tumblr.com/" title="Philip Hickey&#039;s Digital Portfolio" rel="nofollow">biggfill</a> likes this</span><div class="clear"></div></li><li class="note reblog tumblelog_angrybirds-airswimmers1 without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://angrybirds-airswimmers1.tumblr.com/" title="ANGRY BIRDS AIR SWIMMERS"><img src="http://25.media.tumblr.com/avatar_48678c6036c7_16.png" class="avatar " alt="" /></a><span class="action" data-post-url="http://angrybirds-airswimmers1.tumblr.com/post/34312970402"><a rel="nofollow" href="http://angrybirds-airswimmers1.tumblr.com/" class="tumblelog" title="ANGRY BIRDS AIR SWIMMERS">angrybirds-airswimmers1</a> reblogged this from <a rel="nofollow" href="http://angrybirds.tumblr.com/" class="source_tumblelog" title="Angry Birds Star Wars">angrybirds</a></span><div class="clear"></div></li><li class="note like tumblelog_angrybirds-airswimmers1 without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://angrybirds-airswimmers1.tumblr.com/" title="ANGRY BIRDS AIR SWIMMERS " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_48678c6036c7_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://angrybirds-airswimmers1.tumblr.com/" title="ANGRY BIRDS AIR SWIMMERS" rel="nofollow">angrybirds-airswimmers1</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_turbopop without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://turbopop.tumblr.com/" title="earth base has stopped transmitting " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_e2ebbf0a1db9_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://turbopop.tumblr.com/" title="earth base has stopped transmitting" rel="nofollow">turbopop</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_vashappeninpotat-o without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://vashappeninpotat-o.tumblr.com/" title="ello. c: " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_e867eef9bb4e_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://vashappeninpotat-o.tumblr.com/" title="ello. c:" rel="nofollow">vashappeninpotat-o</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_joey-minaj without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://joey-minaj.tumblr.com/" title="joey minaj " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_4b7775cfd7bc_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://joey-minaj.tumblr.com/" title="joey minaj" rel="nofollow">joey-minaj</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_prolelol without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://prolelol.tumblr.com/" title="Milo&scaron; Prole " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_6a13b30f84bb_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://prolelol.tumblr.com/" title="Milo&scaron; Prole" rel="nofollow">prolelol</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_angrybirdsjournal without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://angrybirdsjournal.tumblr.com/" title="Angry Birds Journal " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_cc5e87bf90b7_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://angrybirdsjournal.tumblr.com/" title="Angry Birds Journal" rel="nofollow">angrybirdsjournal</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_fabforte without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://fabforte.tumblr.com/" title="F&eacute; cega e um p&eacute; atr&aacute;s " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_6d76c6aa863e_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://fabforte.tumblr.com/" title="F&eacute; cega e um p&eacute; atr&aacute;s" rel="nofollow">fabforte</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_strungoutmom without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://strungoutmom.tumblr.com/" title="The Other Side of iNeed a Playdate " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_a2dc6ca9863b_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://strungoutmom.tumblr.com/" title="The Other Side of iNeed a Playdate" rel="nofollow">strungoutmom</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_amoghng without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://amoghng.tumblr.com/" title="Untitled " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_33f32d0894fb_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://amoghng.tumblr.com/" title="Untitled" rel="nofollow">amoghng</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_elainekoh98 without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://elainekoh98.tumblr.com/" title="Untitled " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_a8ba5c81e712_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://elainekoh98.tumblr.com/" title="Untitled" rel="nofollow">elainekoh98</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_mikehowie without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://mikehowie.tumblr.com/" title="Mike Howie " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_72cdba947e41_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://mikehowie.tumblr.com/" title="Mike Howie" rel="nofollow">mikehowie</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_metablaziken without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://metablaziken.tumblr.com/" title="Cheeze " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_6f8f7ad72f7d_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://metablaziken.tumblr.com/" title="Cheeze" rel="nofollow">metablaziken</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_rachelwebber without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://rachelwebber.tumblr.com/" title="Rachel&#039;s stuff " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_6787bb7c6cac_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://rachelwebber.tumblr.com/" title="Rachel&#039;s stuff" rel="nofollow">rachelwebber</a> likes this</span><div class="clear"></div></li><li class="note reblog tumblelog_ali-skywalker without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://ali-skywalker.tumblr.com/" title="Ali Skywalker"><img src="http://31.media.tumblr.com/avatar_7df0fac2ed41_16.png" class="avatar " alt="" /></a><span class="action" data-post-url="http://ali-skywalker.tumblr.com/post/34271038916"><a rel="nofollow" href="http://ali-skywalker.tumblr.com/" class="tumblelog" title="Ali Skywalker">ali-skywalker</a> reblogged this from <a rel="nofollow" href="http://angrybirds.tumblr.com/" class="source_tumblelog" title="Angry Birds Star Wars">angrybirds</a></span><div class="clear"></div></li><li class="note like tumblelog_daisy-koopa without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://daisy-koopa.tumblr.com/" title="Zombragen " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_aaa769e76cf2_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://daisy-koopa.tumblr.com/" title="Zombragen" rel="nofollow">daisy-koopa</a> likes this</span><div class="clear"></div></li><li class="note reblog tumblelog_thedreadpiratepeterparker without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://thedreadpiratepeterparker.tumblr.com/" title="No time for love Dr Jones."><img src="http://24.media.tumblr.com/avatar_40746223a832_16.png" class="avatar " alt="" /></a><span class="action" data-post-url="http://thedreadpiratepeterparker.tumblr.com/post/34268235527"><a rel="nofollow" href="http://thedreadpiratepeterparker.tumblr.com/" class="tumblelog" title="No time for love Dr Jones.">thedreadpiratepeterparker</a> reblogged this from <a rel="nofollow" href="http://angrybirds.tumblr.com/" class="source_tumblelog" title="Angry Birds Star Wars">angrybirds</a></span><div class="clear"></div></li><li class="note like tumblelog_shortnhappy without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://shortnhappy.tumblr.com/" title="Boring Old Me " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_121fa7c86d6f_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://shortnhappy.tumblr.com/" title="Boring Old Me" rel="nofollow">shortnhappy</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_outtamind without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://outtamind.tumblr.com/" title="Outtamind. Outtatime. " rel="nofollow"><img src="http://25.media.tumblr.com/avatar_96fc2986ba91_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://outtamind.tumblr.com/" title="Outtamind. Outtatime." rel="nofollow">outtamind</a> likes this</span><div class="clear"></div></li><li class="note like tumblelog_therealjayc without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://therealjayc.tumblr.com/" title="TheRealJayC " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_5b7ec46dc89d_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://therealjayc.tumblr.com/" title="TheRealJayC" rel="nofollow">therealjayc</a> likes this</span><div class="clear"></div></li><li class="note reblog tumblelog_azucrinar without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://azucrinar.tumblr.com/" title="☽ hypothetically yours ☾"><img src="http://31.media.tumblr.com/avatar_3263f337149b_16.png" class="avatar " alt="" /></a><span class="action" data-post-url="http://azucrinar.tumblr.com/post/34265086307"><a rel="nofollow" href="http://azucrinar.tumblr.com/" class="tumblelog" title="☽ hypothetically yours ☾">azucrinar</a> reblogged this from <a rel="nofollow" href="http://angrybirds.tumblr.com/" class="source_tumblelog" title="Angry Birds Star Wars">angrybirds</a></span><div class="clear"></div></li><li class="note like tumblelog_flexylexy without_commentary"><a rel="nofollow" class="avatar_frame" target="_blank" href="http://flexylexy.tumblr.com/" title="A boy called Alexis Friday " rel="nofollow"><img src="http://24.media.tumblr.com/avatar_40d91668fa99_16.png" class="avatar " alt="" /></a><span class="action"><a rel="nofollow" href="http://flexylexy.tumblr.com/" title="A boy called Alexis Friday" rel="nofollow">flexylexy</a> likes this</span><div class="clear"></div></li><li class="note reblog tumblelog_angrybirds original_post without_commentary"><img src="http://25.media.tumblr.com/avatar_9f7631ecae02_16.png" class="avatar " alt="" />Emma DeMarr submitted this to <a rel="nofollow" href="http://angrybirds.tumblr.com/" class="source_tumblelog" title="Angry Birds Star Wars">angrybirds</a><div class="clear"></div></li><!-- END NOTES --></ol>
+
+</div></div>
+
+
+
+
+        
+            <!-- <a href="/archive">Archive</a> -->
+
+</div> <!-- /container -->
+
+<div id="footer" class="maingradient">
+    <div class="container">
+    <div class="contact">&nbsp;
+        <!--<h3>Rovio Entertainment</h3>
+        <p>Keilaranta 17, 
+            FI-02150 ESPOO,
+            FINLAND<br />
+            Tel: +358 207 888 300,
+            Fax: +358 207 888 333</p>
+
+<h3>Supported platforms:</h3>
+            <div class="platforms">
+                <span class="pf-ios">iOS</span>
+                <span class="pf-android">Android</span>
+                <span class="pf-windowsphone">Windows Phone</span>
+                <span class="pf-kindle">Kindle Fire</span>
+                <span class="pf-osx">Mac OSX</span>
+                <span class="pf-pc">PC</span>
+                <span class="pf-win8">Windows 8</span>
+            </div>-->
+
+    </div>
+    <div class="navigate">
+        <h3>Navigate</h3>
+        <ul>
+            <li class="home"><a href="/" title="Homepage">Home</a></li>
+            <li class="featured"><a href="/tagged/featured">Featured</a></li>
+            <li class="fanart"><a href="/tagged/fanart">Fan art</a></li>
+            <li class="submit"><a href="/submit">Submit</a></li>
+        </ul>
+    </div>
+    <div class="follow">
+        <h3>Follow us on</h3>
+        <ul>
+            <li><a href="http://www.facebook.com/angrybirds" class="follow-fb">Facebook</a></li>
+            <li><a href="http://twitter.com/angrybirds" class="follow-twitter">Twitter</a></li>
+            <li><a href="http://www.youtube.com/user/RovioMobile" class="follow-youtube">YouTube</a></li>
+            <li><a href="https://plus.google.com/+AngryBirds" class="follow-gplus">Google+</a></li>
+        </ul>
+    </div>
+
+    
+</div>
+    <div class="copyright">
+        <p>&copy; 2012 Rovio Entertainment Ltd. Angry Birds. <a href="http://www.rovio.com/Privacy">Privacy Policy</a> <a href="http://www.rovio.com/eula">EULA</a></p>
+    </div>
+</div> <!-- /footer -->
+
+</div> <!-- /wrapper -->
+
+<!-- update to not use cdn -->
+<script type="text/javascript" src="http://web-assets.angrybirds.com/blacktumblr/jquery-1.8.1.min.js"></script>
+<script type="text/javascript" src="http://code.jquery.com/ui/jquery-ui-git.js"></script>
+<script type="test/javascript" src="http://web-assets.angrybirds.com/blacktumblr/bootstrap.min.js"></script>
+<script type="text/javascript" src="http://web-assets.angrybirds.com/blacktumblr/jquery.masonry.min.js"></script>
+<script type="text/javascript" src="http://web-assets.angrybirds.com/blacktumblr/jquery.cookie.js"></script>
+<script type="text/javascript" src="http://web-assets.angrybirds.com/blacktumblr/jquery.countdown.min.js"></script>
+<script type="text/javascript" src="http://web-assets.angrybirds.com/blacktumblr/bootstrap.min.js"></script>
+<script type="text/javascript">
+
+if(!(window.console && console.log)) {
+    console = {
+        log: function(){},
+        debug: function(){},
+        info: function(){},
+        warn: function(){},
+        error: function(){}
+    };
+}
+
+$(document).ready(function () {
+
+    if ('ontouchstart' in document.documentElement) {
+        $("html,body").scrollTop(1);
+        $("#nav li.submit").hide();
+        $("#logo a.submit").hide();
+    }
+    
+    // fix the wide posts so they are actually wide
+    $("#posts .wide").each(function () {
+        $(this).removeClass("span3").addClass("span6");
+    });
+});
+
+</script>
+    
+    <script type="text/javascript">
+$(document).ready(function () {
+        // add featured title to all
+        $(".post.featured .holder").append('<div class="topbit"></div>');
+    
+    
+    
+    });
+    </script>
+    
+     
+    
+<script type="text/javascript">
+
+$(document).ready(function () {    
+ 
+    $("#nav .menu").click(function () {
+        $("ul", $(this).parent()).slideToggle(function () {
+            /*$("#nav #characters").slideToggle();*/
+        });
+        return false;
+    });
+    
+    $("#nav li.characters a").click(function () {
+        $("#nav #characters").slideToggle();
+        return false;
+    });
+    
+    
+    $(".do-download").click(function () {
+        if($(window).width() >= 768) {
+            $('#myModal').modal();
+            return false;
+        }
+    });
+  
+  $(".do-download2").click(function () {
+        if($(window).width() >= 768) {
+            $('#myModal2').modal();
+            return false;
+        }
+    });
+    
+
+    $("#side-chooser a.good, #side-chooser a.bad").click(function () {
+        var side = $(this).attr("class").split(" ")[0];
+        
+        var cookie = $.cookie('sw_side');
+        if(cookie == side) {
+            $.removeCookie('sw_side');
+            location.reload();
+            return false;
+        }
+        var sideno = 1;
+        if(side == "bad") { sideno = 2; }
+        $.getJSON('http://cloud.rovio.com/web/black/?action=vote&side=' + sideno + '&callback=?', function(data) {
+        }); 
+
+            
+        $.cookie('sw_side', side, {expires: 999});
+        chooseSide(side);
+        return false;
+    });
+        
+    // side choice
+    var side = $.cookie('sw_side');
+    if(side != null) {
+        $("#side-chooser").addClass("voted");
+        $("html").addClass(side);
+    }
+        
+    
+function chooseSide(side) {
+    
+    if(side == "good" || side == "bad") {
+        
+        $("#side-chooser .choose-holder").css("opacity", "0");                
+        $("html").removeClass("good bad").addClass(side);
+        
+        // populate the content
+        var characters = {
+            good: 
+                [{
+                    image: "http://web-assets.angrybirds.com/blacktumblr/jarjar.png"
+                    ,phrases: ["http://web-assets.angrybirds.com/blacktumblr/bad-jarjar-1.png"]
+                    ,url: "http://angrybirds.tumblr.com"
+                    ,direction: 'right'
+                    ,tweet: 'Wesa got a grand army. #MayTheBirdsBeWithYou #angrybirdsstarwars2 @angrybirds'
+                }]
+            
+            , bad: 
+                [{
+                    image: "http://web-assets.angrybirds.com/blacktumblr/darth_maul.png"
+                    ,phrases: ["http://web-assets.angrybirds.com/blacktumblr/bad-darth-maul-1.png"]
+                    ,url: "http://angrybirds.tumblr.com"
+                    ,direction: 'right'
+                    ,tweet: 'At last we will reveal ourselves to the birds. #JoinThePorkSide #angrybirdsstarwars2 @angrybirds'
+                }]
+            }
+        ;
+        var character = characters[side][Math.floor(Math.random()*characters[side].length)];
+        var img = character.image;
+        var phrase = character["phrases"][Math.floor(Math.random()*character["phrases"].length)]
+        
+        var obj = $("#side-" + side + "-chosen");
+        
+        $(".character", obj).html('<img src="' + img + '" />');
+        $(".msg", obj).html('<img src="' + phrase + '" />');
+        $(".share .fb .hold", obj).html('<div class="fb-like" data-href="' + character.url + '" data-send="false" data-layout="button_count" data-width="450" data-show-faces="false" data-action="recommend"></div>');
+        $(".share .twt .hold", obj).html('<a href="https://twitter.com/share" class="twitter-share-button" data-url="' + character.url + '" data-text="' + character.tweet + '" data-dnt="true">Tweet</a>');
+        
+        // try to parse any new fb buttons
+        try{
+            FB.XFBML.parse(); 
+        }catch(ex){}                
+        
+        // try to parse twitter buttons
+        try {
+            twttr.widgets.load();
+        }catch(ex){}
+        
+        setTimeout(function () {
+             $("#side-chooser .choose-holder").hide();
+            obj.show('slide', {direction: character.direction}, 1000);
+        }, 500);
+    }
+} // chooseSide
+
+$(".bottom .share a").click(function () {
+    $(".shareit", $(this).parents(".post")).slideToggle();
+    return false;
+})
+        
+function pad(num, size) {
+    var s = num+"";
+    while (s.length < size) s = "0" + s;
+    return s;
+}        
+
+/*
+var date = new Date("November 8, 2012 10:00:00");
+$('div#countdown').countdown(date, function(event) {
+    if(event.type != "seconds") return;
+    var timeLeft = [
+        event.lasting.days,
+        event.lasting.hours,
+        event.lasting.minutes,
+        event.lasting.seconds
+    ];
+    for(var i = 0; i < timeLeft.length; ++i) {
+        timeLeft[i] = (timeLeft[i] < 10 ? '0' : '') + timeLeft[i].toString();
+    }
+    $(this).html(timeLeft.join(':'));
+});
+*/
+  
+// load the population
+$.getJSON('http://cloud.rovio.com/web/black/?action=votes&callback=?', function (data) {
+    var total = data[1] + data[2];
+    var goodperc = Math.floor((data[1])/(data[1]+data[2])*100);
+    var badperc = 100-goodperc;
+    
+    // do some minor fixes
+    if(goodperc < 10) {
+        goodperc = 10;
+        badperc = 90;
+    }
+    if(badperc < 10) {
+        badperc = 10;
+        goodperc = 90;
+    }
+
+    $("#side-chooser #side-meter .good .padder").text(goodperc + "%");
+    $("#side-chooser #side-meter .holder .good").css("width", goodperc + "%");
+    $("#side-chooser #side-meter .bad .padder").text(badperc + "%");
+    $("#side-chooser #side-meter .holder .bad").css("width", badperc + "%");            
+    $("#side-chooser .population").text("Population: " + total); // populate population
+});
+        
+    $("input[name=permalink]").click(function() {
+       $(this).select();
+    });   
+    
+    $("ul#posts li p").each(function () {
+        if($(this).text() == "The URL you requested could not be found.") {
+            $(this).text("This is not the page you were looking for.");
+        }
+    });
+    
+    if($(window).width()  <= 979) {
+
+        var controls = $("iframe#tumblr_controls").detach().removeAttr("style");
+        $("#mainblock").prepend(controls);
+    }
+
+    });
+
+</script>  
+<div id="fb-root"></div>
+<script>(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = "//connect.facebook.net/en_GB/all.js#xfbml=1&appId=426721050717524";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));</script>
+<script src="//platform.twitter.com/widgets.js"></script>
+<script type="text/javascript" src="//assets.pinterest.com/js/pinit.js"></script>
+
+
+<script>
+$(document).ready(function() {
+    resizeTeaser();
+    $('.coming-soon').click(function(e) {
+        e.preventDefault();
+        if ($('#absw2-info').hasClass('open')) {
+            $('#absw2-info').removeClass('open').slideUp();
+        } else {
+            $('#absw2-info').addClass('open').slideDown();
+        }
+    })
+});
+
+
+function resizeTeaser() {
+    var h = Math.round($('.absw2-videocontainer iframe').attr('height') / $('.absw2-videocontainer iframe').attr('width') * $('.absw2-videocontainer iframe').parents('.absw2-videocontainer').innerWidth());
+    $('.absw2-videocontainer iframe').height(h);
+    $('.absw2-videocontainer iframe').width($('.absw2-videocontainer iframe').parents('.absw2-videocontainer').innerWidth());
+}
+
+window.onresize = resizeTeaser;
+
+</script>
+
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-35342173-1']);
+  _gaq.push(['_setDomainName', 'tumblr.com']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+<!-- download popup -->
+<div id="myModal" class="modal hide" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="inner">
+        <span class="topbit">Download</span>
+        <div class="modal-body">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>    
+            <div class="modal-content">
+                <h3>For mobile and tablets:</h3>               
+                <ul class="platforms">
+                    <li class="iphone"><a href="http://iphone.angrybirdsstarwars.com" target="_blank">iPhone</a><span>iPhone</span></li>
+                    <li class="gp"><a href="http://android.angrybirdsstarwars.com" target="_blank">Android</a><span>Android</span></li>
+                    <li class="wp8"><a href="http://wp8.angrybirdsstarwars.com/" target="_blank">Windows Phone 8</a><span>Windows Phone 8</span></li>
+                    <li class="amazon"><a href="http://kindlefire.angrybirdsstarwars.com" target="_blank">Kindle Fire</a><span>Kindle Fire</span></li>                    
+                    <li class="ipad"><a href="http://ipad.angrybirdsstarwars.com" target="_blank">iPad</a><span>iPad</span></li>                    
+                    <li class="winstore"><a href="http://windows8.angrybirdsstarwars.com/" target="_blank">Windows 8 tablet</a><span>Windows 8 tablet</span></li>
+              
+                </ul>   
+            </div>
+            <div class="modal-content">
+                <h3>For desktop:</h3>
+                <ul class="platforms">
+                    <li class="shop"><a href="http://shop.angrybirds.com/#/angry-birds-star-wars-pc-game?utm_medium=owned+referral&utm_source=tumblr&utm_campaign=generic+game&utm_content=tumblr+absw+link" target="_blank">PC</a><span>PC</span></li>                
+                    <li class="osx"><a href="http://macosx.angrybirdsstarwars.com" target="_blank">Mac</a><span>Mac</span></li>
+                    <!--<li class="appup"><a href="http://www.appup.com/app-details/angry-birds-star-wars">PC</a><span>PC</span></li>-->
+                  <li class="w8"><a href="http://windows8.angrybirdsstarwars.com/" target="_blank">Windows 8</a><span>Windows 8</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /download popup -->
+
+<!-- download popup 2 -->
+<div id="myModal2" class="modal hide" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="inner">
+        <span class="topbit">Download</span>
+        <div class="modal-body">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>    
+            <div class="modal-content">
+                <h3>For mobile, tablets and PC:</h3>               
+                <ul class="platforms">
+                    <li class="iphone"><a href="http://iphone.angrybirdsstarwars2.com" target="_blank">iPhone</a><span>iPhone</span></li>
+                    <li class="gp"><a href="http://android.angrybirdsstarwars2.com" target="_blank">Android</a><span>Android</span></li>
+                    <li class="wp8"><a href="http://wp8.angrybirdsstarwars2.com" target="_blank">Windows Phone 8</a><span>Windows Phone 8</span></li>
+                    <li class="amazon"><a href="http://kindlefire.angrybirdsstarwars2.com" target="_blank">Kindle Fire</a><span>Kindle Fire</span></li>
+                    <li class="ipad"><a href="http://ipad.angrybirdsstarwars2.com" target="_blank">iPad</a><span>iPad</span></li>
+                </ul>   
+            </div>
+            <div class="modal-content">
+                <h3>For desktop:</h3>
+                <ul class="platforms">
+                    <li class="shop"><a href="http://shop.angrybirds.com/#/angry-birds-star-wars-ii-pc-game?utm_medium=owned+referral&utm_source=tumblr&utm_campaign=generic+game&utm_content=tumblr+absw2+link" target="_blank">PC</a><span>PC</span></li>                
+                    <!--<li class="osx"><a href="http://macosx.angrybirdsstarwars.com">Mac</a><span>Mac</span></li>
+                    <li class="appup"><a href="http://www.appup.com/app-details/angry-birds-star-wars">PC</a><span>PC</span></li>                
+                  <li class="w8"><a href="http://wp8.angrybirdsstarwars2.com">Windows 8</a><span>Windows 8</span></li>-->
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /download popup 2 -->
+
+    <!-- BEGIN TUMBLR CODE --><iframe scrolling="no" width="1" height="1" frameborder="0" style="background-color:transparent; overflow:hidden; position:absolute; top:0; left:0; z-index:9999;" id="ga_target"></iframe><script type="text/javascript">
+    (function(){
+        var analytics_frame = document.getElementById('ga_target');
+        var analytics_iframe_loaded;
+        var user_logged_in;
+        var blog_is_nsfw = 'No';
+
+        var eventMethod = window.addEventListener ? "addEventListener" : "attachEvent";
+        var eventer = window[eventMethod];
+        var messageEvent = eventMethod == "attachEvent" ? "onmessage" : "message";
+        eventer(messageEvent,function(e) {
+            var message = (e.data && e.data.split) ? e.data.split(';') : '';
+            switch (message[0]) {
+                case 'analytics_iframe_loaded':
+                    analytics_iframe_loaded = true;
+                    postCSMessage();
+                    postGAMessage();
+                    break;
+                case 'user_logged_in':
+                    user_logged_in = message[1];
+                    postGAMessage();
+                    break;
+            }
+        }, false);
+
+        analytics_frame.src = "http://assets.tumblr.com/analytics.html?dc636e9b34dfd27b194aed14513506cb#http://angrybirds.tumblr.com"
+        function postGAMessage() {
+            if (analytics_iframe_loaded && user_logged_in) {
+                var is_ajax = false;
+                analytics_frame.contentWindow.postMessage(['tick_google_analytics', is_ajax, user_logged_in, blog_is_nsfw, '/post/34264883922?route=%2Fpost%2F%3Aid'].join(';'), analytics_frame.src.split('/analytics.html')[0]);
+            }
+        }
+        function postCSMessage() {
+            COMSCORE = true;
+            analytics_frame.contentWindow.postMessage('enable_comscore;' + window.location, analytics_frame.src.split('/analytics.html')[0]);
+        }
+    })();
+</script><script>
+            var _qevents = _qevents || [];
+            (function() {
+                var s = document.createElement('script');
+                var el = document.getElementsByTagName('script')[0];
+                s.src = (document.location.protocol == "https:" ? "https://secure" : "http://edge") + ".quantserve.com/quant.js";
+                el.parentNode.insertBefore(s, el);
+            })();
+        </script><script type="text/javascript">
+            _qevents.push( { qacct: 'p-19UtqE8ngoZbM' } );
+        </script><noscript><div style="display: none;"><img src="//pixel.quantserve.com/pixel/'p-19UtqE8ngoZbM'.gif" height="1" width="1" alt="Quantcast"/></div></noscript><script type="text/javascript">!function(s){s.src='http://www.tumblr.com/impixu?T=1395745730&J=eyJ0eXBlIjoidXJsIiwidXJsIjoiaHR0cDpcL1wvYW5ncnliaXJkcy50dW1ibHIuY29tXC9wb3N0XC8zNDI2NDg4MzkyMiIsInJlcXR5cGUiOjAsInJvdXRlIjoiXC9wb3N0XC86aWQifQ==&U=CNNBCPBCIH&K=feb43b5bc6d6cc14195e4caf2d476364a6d23d45e710764b6c65fff513f9b330&R=http%3A%2F%2Fangrybirds.tumblr.com%2Ftagged%2Fleia'.replace(/&R=[^&$]*/,'').concat('&R='+escape(document.referrer)).slice(0,2000).replace(/%.?.?$/,'');}(new Image());</script><noscript><img style="position:absolute;z-index:-3334;top:0px;left:0px;visibility:hidden;" src="http://www.tumblr.com/impixu?T=1395745730&J=eyJ0eXBlIjoidXJsIiwidXJsIjoiaHR0cDpcL1wvYW5ncnliaXJkcy50dW1ibHIuY29tXC9wb3N0XC8zNDI2NDg4MzkyMiIsInJlcXR5cGUiOjAsInJvdXRlIjoiXC9wb3N0XC86aWQiLCJub3NjcmlwdCI6MX0=&U=CNNBCPBCIH&K=de7aecd041937618c585ed78b2c50e5227cfd69acea66eed661d57fa1c9f2e0d&R=http%3A%2F%2Fangrybirds.tumblr.com%2Ftagged%2Fleia"></noscript><script type="text/javascript">!function(s){s.src='http://www.tumblr.com/impixu?T=1395745730&J=eyJ0eXBlIjoicG9zdCIsInVybCI6Imh0dHA6XC9cL2FuZ3J5YmlyZHMudHVtYmxyLmNvbVwvcG9zdFwvMzQyNjQ4ODM5MjIiLCJyZXF0eXBlIjowLCJyb3V0ZSI6IlwvcG9zdFwvOmlkIiwicG9zdHMiOlt7InBvc3RpZCI6IjM0MjY0ODgzOTIyIiwiYmxvZ2lkIjoiNzQ3NzI0MTkiLCJzb3VyY2UiOjMzfV19&U=CFMNJBCCIB&K=46dd955f62bb46c0a7509788d732d584ce557f8f3f25e9d14b3d46891faf03ec&R=http%3A%2F%2Fangrybirds.tumblr.com%2Ftagged%2Fleia'.replace(/&R=[^&$]*/,'').concat('&R='+escape(document.referrer)).slice(0,2000).replace(/%.?.?$/,'');}(new Image());</script><noscript><img style="position:absolute;z-index:-3334;top:0px;left:0px;visibility:hidden;" src="http://www.tumblr.com/impixu?T=1395745730&J=eyJ0eXBlIjoicG9zdCIsInVybCI6Imh0dHA6XC9cL2FuZ3J5YmlyZHMudHVtYmxyLmNvbVwvcG9zdFwvMzQyNjQ4ODM5MjIiLCJyZXF0eXBlIjowLCJyb3V0ZSI6IlwvcG9zdFwvOmlkIiwicG9zdHMiOlt7InBvc3RpZCI6IjM0MjY0ODgzOTIyIiwiYmxvZ2lkIjoiNzQ3NzI0MTkiLCJzb3VyY2UiOjMzfV0sIm5vc2NyaXB0IjoxfQ==&U=CFMNJBCCIB&K=cd152fa1bd17d0742ea8f4cc099a645dfee8ae541e53f944163d14cf9ff45e1c&R=http%3A%2F%2Fangrybirds.tumblr.com%2Ftagged%2Fleia"></noscript><script>
+                (function() {
+                    var s = document.createElement('script');
+                    var el = document.getElementsByTagName('script')[0];
+                    s.src = ('https:' == document.location.protocol ? 'https://s' : 'http://l') + '.yimg.com/ss/rapid-3.14.js';
+                    s.onload = function(){
+                        var YAHOO = window.YAHOO;
+                        if (YAHOO) {
+                            YAHOO.i13n.beacon_server = 'nol.yahoo.com';
+                            var keys = { pd:'/post/:id', _li:0, i_rad:0, i_strm:0 };
+                            var conf = {
+                                                                spaceid:1197719230,
+                                client_only:1,
+                                yql_enabled:false,
+                                keys:keys
+                            }
+                            YAHOO.rapid = new YAHOO.i13n.Rapid(conf);
+                        }
+                    }
+                    el.parentNode.insertBefore(s, el);
+                })();
+            </script><iframe id="tumblr_controls" class="tumblr_controls" width="1" height="1" frameborder="0" scrolling="no" src="http://assets.tumblr.com/assets/html/iframe/o.html?_v=de9de7aa50a1a3c75f5d0d79eefde75b#src=http%3A%2F%2Fangrybirds.tumblr.com%2Fpost%2F34264883922&amp;pid=34264883922&amp;rk=i0vTspE0&amp;lang=en_US&amp;name=angrybirds&amp;brag=false&amp;avatar=http%3A%2F%2F31.media.tumblr.com%2Favatar_9f7631ecae02_64.png&amp;title=Angry+Birds+Star+Wars&amp;url=http%3A%2F%2Fangrybirds.tumblr.com%2F&amp;page_slide=no_slide"></iframe><div id="teaser_iframe_container" style="display:none;"><iframe scrolling="no" frameborder="0" src="http://www.tumblr.com/assets/html/iframe/teaser.html?_v=a5fb27fb28e4f2910170ea215d19b024#src=http%3A%2F%2Fangrybirds.tumblr.com%2Fpost%2F34264883922&amp;pid=34264883922&amp;rk=i0vTspE0&amp;lang=en_US&amp;name=angrybirds&amp;brag=false&amp;avatar=http%3A%2F%2F31.media.tumblr.com%2Favatar_9f7631ecae02_64.png&amp;title=Angry+Birds+Star+Wars&amp;url=http%3A%2F%2Fangrybirds.tumblr.com%2F&amp;page_slide=no_slide" id="teaser_iframe" width="1" height="1"></iframe></div><script type="text/javascript">
+    (function(Tumblr){
+        var follow_iframe_initialized = false;
+        if (Tumblr.FollowTeaser && Tumblr.PostMessageListener) {
+            // Don't do anything until the first initialize event
+            Tumblr.PostMessageListener.initialize(function(message, origin) {
+                if (follow_iframe_initialized || message.length < 2) return;
+
+                if (message[0] === 'follow_iframe' && message[1] === 'enable') {
+                    Tumblr.FollowTeaser.current_page = 1;
+                    Tumblr.FollowTeaser.infer_infinite_scroll = true;
+                    Tumblr.FollowTeaser.create_from_tumblr_controls("http:\/\/assets.tumblr.com\/assets\/html\/iframe\/follow.html?_v=c62c398cb8000f5d2a763fd0cc0b04cd");
+                    Tumblr.FollowTeaser.scroll_listener(true);
+                    follow_iframe_initialized = true;
+                }
+            });
+        }
+    })(this.Tumblr || (this.Tumblr = {}));
+</script><!--[if IE]><script type="text/javascript">document.getElementById('tumblr_controls').allowTransparency=true;</script><![endif]--><!-- END TUMBLR CODE -->
+
+</body>
+</html>
